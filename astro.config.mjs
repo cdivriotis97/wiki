@@ -14,6 +14,12 @@ const group = (label, dir, items) => ({
 
 export default defineConfig({
   site: 'https://wiki.cdivriotis97.eu',
+  // The "Openshift Cookbook" became the "Kubernetes Cookbook": keep the old URLs working.
+  redirects: {
+    '/guides/openshift/troubleshooting': '/guides/kubernetes/troubleshooting',
+    '/guides/openshift/tekton': '/guides/kubernetes/tekton',
+    '/guides/openshift/commands': '/guides/kubernetes/commands',
+  },
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
@@ -82,10 +88,11 @@ export default defineConfig({
           ['Decision Tree', 'decision_tree'],
           ['Random Forest', 'random_forest'],
         ]),
-        group('Openshift Cookbook', 'openshift', [
-          ['Troubleshooting', 'troubleshooting'],
+        group('Kubernetes Cookbook', 'kubernetes', [
+          ['k3s + Argo CD on my VPS', 'k3s-argocd-vps'],
+          ['OpenShift Troubleshooting', 'troubleshooting'],
           ['Tekton', 'tekton'],
-          ['Useful Commands', 'commands'],
+          ['OpenShift Useful Commands', 'commands'],
         ]),
       ],
     }),

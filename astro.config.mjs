@@ -19,6 +19,8 @@ export default defineConfig({
     '/guides/openshift/troubleshooting': '/guides/kubernetes/troubleshooting',
     '/guides/openshift/tekton': '/guides/kubernetes/tekton',
     '/guides/openshift/commands': '/guides/kubernetes/commands',
+    // Postfix moved from the Linux Cookbook to the Database Cookbook.
+    '/guides/linux/postfix': '/guides/database/postfix',
   },
   markdown: {
     remarkPlugins: [remarkMath],
@@ -75,7 +77,6 @@ export default defineConfig({
           ['KVM-QEMU-Libvirt', 'kvm-qemu-stack'],
           ["Use Let's encrypt with Nginx", 'lets-encrypt'],
           ['SSL-TLS cheatsheet', 'ssl_tls'],
-          ['Postfix', 'postfix'],
         ]),
         group('Storage Cookbook', 'storage', [
           ['Backup Configuration with Ansible', 'backup_with_ansible'],
@@ -87,7 +88,10 @@ export default defineConfig({
           ['Network Cheatsheet', 'network-cheatsheet'],
           ['Brocade SAN Cheatsheet', 'brocade-cheatsheet'],
         ]),
-        group('Database Cookbook', 'database', [['InfluxDB', 'influxdb']]),
+        group('Database Cookbook', 'database', [
+          ['InfluxDB', 'influxdb'],
+          ['Postfix', 'postfix'],
+        ]),
         group('Algorithms Cookbook', 'algorithm', [
           ['AlGoHome', 'algohome'],
           ['Dijkstra', 'dijkstra'],

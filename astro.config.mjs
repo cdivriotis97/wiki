@@ -14,6 +14,12 @@ const group = (label, dir, items) => ({
 
 export default defineConfig({
   site: 'https://wiki.cdivriotis97.eu',
+  // The "Openshift Cookbook" became the "Kubernetes Cookbook": keep the old URLs working.
+  redirects: {
+    '/guides/openshift/troubleshooting': '/guides/kubernetes/troubleshooting',
+    '/guides/openshift/tekton': '/guides/kubernetes/tekton',
+    '/guides/openshift/commands': '/guides/kubernetes/commands',
+  },
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
@@ -37,6 +43,12 @@ export default defineConfig({
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' } },
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        // Fonts: Inter + JetBrains Mono from Bunny Fonts (GDPR-friendly Google Fonts mirror)
+        { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.bunny.net' } },
+        {
+          tag: 'link',
+          attrs: { rel: 'stylesheet', href: 'https://fonts.bunny.net/css?family=inter:400,500,600,700|jetbrains-mono:400,600&display=swap' },
+        },
         // GoatCounter analytics (was in overrides/main.html)
         {
           tag: 'script',
@@ -82,10 +94,11 @@ export default defineConfig({
           ['Decision Tree', 'decision_tree'],
           ['Random Forest', 'random_forest'],
         ]),
-        group('Openshift Cookbook', 'openshift', [
-          ['Troubleshooting', 'troubleshooting'],
+        group('Kubernetes Cookbook', 'kubernetes', [
+          ['k3s + Argo CD on my VPS', 'k3s-argocd-vps'],
+          ['OpenShift Troubleshooting', 'troubleshooting'],
           ['Tekton', 'tekton'],
-          ['Useful Commands', 'commands'],
+          ['OpenShift Useful Commands', 'commands'],
         ]),
       ],
     }),

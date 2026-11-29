@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box   { stroke-width: 1.5; rx: 10; }
+      .title { font-weight: 600; font-size: 14px; fill: #0f172a; }
+      .sub   { fill: #475569; font-size: 12px; }
+      .lbl   { fill: #334155; font-size: 11.5px; font-style: italic; }
+      .line  { stroke: #334155; stroke-width: 1.5; fill: none; }
+      .dash  { stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <!-- background (fixed, readable in light and dark mode) -->
+  <rect x="0" y="0" width="960" height="660" rx="14" fill="#f8fafc"/>
+
+  <!-- Users -->
+  <rect class="box" x="420" y="20" width="200" height="52" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="title" x="520" y="42" text-anchor="middle">Internet</text>
+  <text class="sub" x="520" y="60" text-anchor="middle">HTTPS only (80 → 443)</text>
+
+  <rect class="box" x="40" y="20" width="200" height="52" fill="#fef3c7" stroke="#d97706"/>
+  <text class="title" x="140" y="42" text-anchor="middle">Me (admin)</text>
+  <text class="sub" x="140" y="60" text-anchor="middle">SSH only, no public API</text>
+
+  <!-- VPS -->
+  <rect class="box" x="20" y="105" width="610" height="535" fill="#ffffff" stroke="#64748b"/>
+  <text class="title" x="36" y="126">VPS (OVH) · Ubuntu LTS · UFW</text>
+
+  <!-- k3s cluster -->
+  <rect class="box" x="40" y="140" width="570" height="400" fill="#eef2ff" stroke="#6366f1"/>
+  <text class="title" x="56" y="160">k3s — single node <tspan class="sub" font-weight="400">· 1 app = 1 namespace (Pod Security "baseline")</tspan></text>
+
+  <!-- Traefik -->
+  <rect class="box" x="60" y="172" width="530" height="60" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="title" x="325" y="194" text-anchor="middle">Traefik (bundled with k3s) — hostPort 80/443</text>
+  <text class="sub" x="325" y="213" text-anchor="middle">Let's Encrypt certificates · http → https · HSTS · routes by Ingress host</text>
+
+  <!-- Apps -->
+  <g>
+    <rect class="box" x="60" y="268" width="122" height="112" fill="#ffffff" stroke="#6366f1"/>
+    <text class="title" x="121" y="290" text-anchor="middle">wiki</text>
+    <text class="sub" x="121" y="310" text-anchor="middle">Astro Starlight</text>
+    <text class="sub" x="121" y="326" text-anchor="middle">static, nginx</text>
+    <text class="sub" x="121" y="342" text-anchor="middle">no volume</text>
+
+    <rect class="box" x="196" y="268" width="122" height="112" fill="#ffffff" stroke="#6366f1"/>
+    <text class="title" x="257" y="290" text-anchor="middle">freshrss</text>
+    <text class="sub" x="257" y="310" text-anchor="middle">RSS reader</text>
+    <text class="sub" x="257" y="326" text-anchor="middle">SQLite</text>
+
+    <rect class="box" x="332" y="268" width="122" height="112" fill="#ffffff" stroke="#6366f1"/>
+    <text class="title" x="393" y="290" text-anchor="middle">pingvin-share</text>
+    <text class="sub" x="393" y="310" text-anchor="middle">file sharing</text>
+    <text class="sub" x="393" y="326" text-anchor="middle">SQLite</text>
+
+    <rect class="box" x="468" y="268" width="122" height="112" fill="#ffffff" stroke="#6366f1"/>
+    <text class="title" x="529" y="290" text-anchor="middle">immich</text>
+    <text class="sub" x="529" y="310" text-anchor="middle">photos server</text>
+    <text class="sub" x="529" y="326" text-anchor="middle">machine learning</text>
+    <text class="sub" x="529" y="342" text-anchor="middle">Postgres · Valkey</text>
+  </g>
+  
+  <!-- Traefik -> apps -->
+  <path class="line" d="M121,232 V266" marker-end="url(#arrow)"/>
+  <path class="line" d="M257,232 V266" marker-end="url(#arrow)"/>
+  <path class="line" d="M393,232 V266" marker-end="url(#arrow)"/>
+  <path class="line" d="M529,232 V266" marker-end="url(#arrow)"/>
+
+  <!-- Argo CD -->
+  <rect class="box" x="60" y="415" width="250" height="100" fill="#ffedd5" stroke="#ea580c"/>
+  <text class="title" x="185" y="438" text-anchor="middle">Argo CD (namespace argocd)</text>
+  <text class="sub" x="185" y="458" text-anchor="middle">App of Apps · auto-sync</text>
+  <text class="sub" x="185" y="474" text-anchor="middle">selfHeal + prune · manages itself</text>
+  <text class="sub" x="185" y="490" text-anchor="middle">not exposed to the Internet</text>
+
+  <!-- Storage -->
+  <rect class="box" x="340" y="415" width="250" height="100" fill="#f1f5f9" stroke="#475569"/>
+  <text class="title" x="465" y="438" text-anchor="middle">Persistent volumes</text>
+  <text class="sub" x="465" y="458" text-anchor="middle">local-path, reclaim policy Retain</text>
+  <text class="sub" x="465" y="474" text-anchor="middle">plain folders on the VPS disk</text>
+  <text class="sub" x="465" y="490" text-anchor="middle">PVCs never pruned by Argo CD</text>
+
+  <!-- apps -> storage -->
+  <path class="line" d="M465,380 V413" marker-end="url(#arrow)"/>
+  <!-- argocd -> apps -->
+  <path class="line" d="M150,415 V382" marker-end="url(#arrow)"/>
+  <text class="lbl" x="158" y="406">applies manifests</text>
+
+  <!-- Host services -->
+  <rect class="box" x="40" y="555" width="570" height="68" fill="#fae8ff" stroke="#a21caf"/>
+  <text class="title" x="325" y="578" text-anchor="middle">Host: nightly restic backup (systemd timer)</text>
+  <text class="sub" x="325" y="597" text-anchor="middle">PVC files · Postgres dump · consistent SQLite copies · k3s datastore and keys</text>
+  <text class="sub" x="325" y="613" text-anchor="middle">push heartbeat to monitoring</text>
+
+  <!-- Internet -> Traefik -->
+  <path class="line" d="M520,72 V170" marker-end="url(#arrow)"/>
+  <!-- Admin -> Argo CD (SSH tunnel) -->
+  <path class="line dash" d="M140,72 V95 H30 V465 H58" marker-end="url(#arrow)"/>
+  <text class="lbl" x="150" y="89">SSH tunnel to the Argo CD UI</text>
+
+  <!-- GitHub -->
+  <rect class="box" x="655" y="105" width="285" height="535" fill="#ffffff" stroke="#64748b"/>
+  <text class="title" x="671" y="126">GitHub</text>
+
+  <rect class="box" x="675" y="145" width="245" height="52" fill="#f1f5f9" stroke="#475569"/>
+  <text class="title" x="797" y="167" text-anchor="middle">wiki repo (public)</text>
+  <text class="sub" x="797" y="185" text-anchor="middle">Markdown pages</text>
+
+  <rect class="box" x="675" y="225" width="245" height="52" fill="#f1f5f9" stroke="#475569"/>
+  <text class="title" x="797" y="247" text-anchor="middle">GitHub Actions</text>
+  <text class="sub" x="797" y="265" text-anchor="middle">build the site into an image</text>
+
+  <rect class="box" x="675" y="305" width="245" height="52" fill="#f1f5f9" stroke="#475569"/>
+  <text class="title" x="797" y="327" text-anchor="middle">GHCR</text>
+  <text class="sub" x="797" y="345" text-anchor="middle">container image, tag sha-&lt;commit&gt;</text>
+
+  <rect class="box" x="675" y="400" width="245" height="68" fill="#ffedd5" stroke="#ea580c"/>
+  <text class="title" x="797" y="422" text-anchor="middle">argocd repo (GitOps)</text>
+  <text class="sub" x="797" y="440" text-anchor="middle">desired state of the cluster</text>
+  <text class="sub" x="797" y="456" text-anchor="middle">apps/ · platform/ · workloads/</text>
+
+  <rect class="box" x="675" y="540" width="245" height="52" fill="#f1f5f9" stroke="#475569"/>
+  <text class="title" x="797" y="562" text-anchor="middle">Renovate</text>
+  <text class="sub" x="797" y="580" text-anchor="middle">weekly PRs for new image/chart versions</text>
+
+  <path class="line" d="M797,197 V223" marker-end="url(#arrow)"/>
+  <path class="line" d="M797,277 V303" marker-end="url(#arrow)"/>
+  <path class="line" d="M797,538 V470" marker-end="url(#arrow)"/>
+  <text class="lbl" x="805" y="510">opens PRs</text>
+
+  <!-- GHCR -> cluster -->
+  <path class="line" d="M675,331 H612" marker-end="url(#arrow)"/>
+  <text class="lbl" x="643" y="322" text-anchor="middle">pull</text>
+
+  <!-- argocd repo <- Argo CD polls -->
+  <path class="line dash" d="M675,434 H620 V532 H185 V517" marker-end="url(#arrow)"/>
+  <text class="lbl" x="400" y="526" text-anchor="middle">reads Git every 3 min</text>
+</svg>

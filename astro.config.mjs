@@ -1,0 +1,85 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import starlightImageZoom from 'starlight-image-zoom';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+
+// Sidebar groups, in the same order as the old MkDocs `nav:`.
+const group = (label, dir, items) => ({
+  label,
+  items: items.map(([text, slug]) => ({ label: text, slug: `guides/${dir}/${slug}` })),
+});
+
+export default defineConfig({
+  site: 'https://wiki.cdivriotis97.eu',
+  markdown: {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
+  },
+  integrations: [
+    starlight({
+      title: 'Blog @cdivriotis97',
+      description: 'Constantin Divriotis | Playground',
+      customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
+      plugins: [starlightImageZoom()], // replaces mkdocs-glightbox
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/cdivriotis97' },
+        { icon: 'mastodon', label: 'Mastodon', href: 'https://mastodon.social/@cdivriotis' },
+      ],
+      editLink: { baseUrl: 'https://github.com/cdivriotis97/wiki/edit/main/' },
+      head: [
+        // GoatCounter analytics (was in overrides/main.html)
+        {
+          tag: 'script',
+          attrs: { 'data-goatcounter': 'https://cdivriotis97.goatcounter.com/count', async: true, src: 'https://gc.zgo.at/count.js' },
+        },
+      ],
+      components: { Footer: './src/components/Footer.astro' },
+      sidebar: [
+        { label: 'Home', slug: 'index' },
+        group('Miscellaneous', 'miscellaneous', [
+          ['My CV', 'cv'],
+          ['My Notes', 'notes'],
+          ['Quick Review - Logitech MX Keys Mini S & MX Master 3S', 'mx-series'],
+        ]),
+        group('AIX Cookbook', 'aix', [['Troubleshooting', 'troubleshooting'], ['Useful Commands', 'commands']]),
+        group('Linux Cookbook', 'linux', [
+          ['Steam on Linux', 'steam'],
+          ['CoreOS', 'coreos'],
+          ['Podman Quadlet', 'podman-quadlet'],
+          ['Troubleshooting', 'troubleshooting'],
+          ['Useful Commands', 'commands'],
+          ['SSH', 'ssh'],
+          ['Systemd', 'systemd'],
+          ['KVM-QEMU-Libvirt', 'kvm-qemu-stack'],
+          ["Use Let's encrypt with Nginx", 'lets-encrypt'],
+          ['SSL-TLS cheatsheet', 'ssl_tls'],
+          ['Postfix', 'postfix'],
+        ]),
+        group('Storage Cookbook', 'storage', [
+          ['Backup Configuration with Ansible', 'backup_with_ansible'],
+          ['Troubleshooting', 'troubleshooting'],
+        ]),
+        group('Monitoring Cookbook', 'monitoring', [['Zabbix', 'zabbix']]),
+        group('Network Cookbook', 'network', [
+          ['Backup Configuration with Ansible', 'backup_with_ansible'],
+          ['Network Cheatsheet', 'network-cheatsheet'],
+          ['Brocade SAN Cheatsheet', 'brocade-cheatsheet'],
+        ]),
+        group('Database Cookbook', 'database', [['InfluxDB', 'influxdb']]),
+        group('Algorithms Cookbook', 'algorithm', [
+          ['AlGoHome', 'algohome'],
+          ['Dijkstra', 'dijkstra'],
+          ['Decision Tree', 'decision_tree'],
+          ['Random Forest', 'random_forest'],
+        ]),
+        group('Openshift Cookbook', 'openshift', [
+          ['Troubleshooting', 'troubleshooting'],
+          ['Tekton', 'tekton'],
+          ['Useful Commands', 'commands'],
+        ]),
+      ],
+    }),
+  ],
+});

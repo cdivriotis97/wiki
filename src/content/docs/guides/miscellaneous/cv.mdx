@@ -1,0 +1,40 @@
+---
+title: "Profile"
+description: "Professional Background and Resume"
+---
+
+import { Card, CardGrid, LinkButton, LinkCard } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import picture from '../../../../assets/picture.png';
+
+<div class="profile">
+  <Image src={picture} alt="profile" width={120} height={120} />
+  <div>
+    <p class="profile-name">Constantin Divriotis</p>
+    <p><strong>UNIX Administrator</strong></p>
+    <p>Banking Industry | Open Source Enthusiast</p>
+  </div>
+</div>
+
+<LinkButton href="mailto:mentor-95.decagon@icloud.com" icon="email" iconPlacement="start">Contact Me</LinkButton>
+<LinkButton href="https://github.com/cdivriotis97" variant="secondary" icon="github" iconPlacement="start">GitHub</LinkButton>
+<LinkButton href="https://mastodon.social/@cdivriotis" variant="secondary" icon="mastodon" iconPlacement="start">Mastodon</LinkButton>
+
+---
+
+## About Me
+
+I am a **UNIX Administrator** with a strong background in the **banking sector**.
+
+I tend to involve myself in a bit of everything — from infrastructure to automation — preferring a broad approach to IT challenges.
+
+I am also deeply committed to the **Open Source** philosophy and believe in the importance of shared knowledge.
+
+---
+
+## Career Navigation
+
+<CardGrid>
+  <LinkCard title="🏢 Experience" href="/guides/miscellaneous/experience/" description="A timeline of my professional roles and responsibilities." />
+  <LinkCard title="📚 Education" href="/guides/miscellaneous/education/" description="My academic background, degrees, and certifications." />
+</CardGrid>

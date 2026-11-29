@@ -1,0 +1,19 @@
+/* Images that had { width="300" } in MkDocs */
+.img-w300 img { width: 300px; }
+
+/* /// caption blocks */
+.caption {
+  margin-top: 0.25rem !important;
+  font-size: var(--sl-text-sm);
+  font-style: italic;
+  color: var(--sl-color-gray-3);
+}
+
+/* Profile header on the CV page */
+.profile { display: flex; align-items: center; gap: 1.5rem; }
+.profile img {
+  width: 120px; height: 120px; border-radius: 50%;
+  object-fit: cover; border: 1px solid var(--sl-color-gray-5);
+}
+.profile p { margin: 0 !important; }
+.profile-name { font-size: var(--sl-text-2xl); font-weight: 600; color: var(--sl-color-white); }

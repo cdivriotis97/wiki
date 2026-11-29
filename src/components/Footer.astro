@@ -1,0 +1,16 @@
+---
+// Default Starlight footer + the copyright line MkDocs used to show.
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<p class="copyright">Copyright &copy; {new Date().getFullYear()} Constantin Divriotis</p>
+
+<style>
+  .copyright {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+</style>

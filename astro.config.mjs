@@ -8,6 +8,7 @@ import rehypeKatex from 'rehype-katex';
 // Sidebar groups, in the same order as the old MkDocs `nav:`.
 const group = (label, dir, items) => ({
   label,
+  collapsed: true,
   items: items.map(([text, slug]) => ({ label: text, slug: `guides/${dir}/${slug}` })),
 });
 
@@ -21,6 +22,8 @@ export default defineConfig({
     starlight({
       title: 'Blog @cdivriotis97',
       description: 'Constantin Divriotis | Playground',
+      logo: { src: './src/assets/logo.svg' },
+      favicon: '/favicon.svg',
       customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
       plugins: [starlightImageZoom()], // replaces mkdocs-glightbox
       social: [

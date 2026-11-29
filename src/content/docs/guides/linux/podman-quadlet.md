@@ -1,84 +1,129 @@
 ---
 title: "Podman Quadlet"
+description: "Run rootless containers as systemd services with Podman Quadlet: Grafana and Uptime Kuma examples"
 ---
 
-Podman Quadlet is the essential tool for declarative deployment and management of Podman containers, especially in rootless mode, by leveraging the power of `systemd`. It effectively replaces the deprecated `podman generate systemd` command, simplifying the setup process dramatically.
+Podman Quadlet is the declarative way to run Podman containers as `systemd` services, especially in rootless mode. It replaces the deprecated `podman generate systemd` command.
 
-### What is Quadlet?
+## What is Quadlet?
 
-Quadlet allows you to use simple configuration files (called *unit files* and ending in `.container`, `.pod`, `.volume`, etc.) to describe how a container or pod should be launched by `systemd`.
+You describe a container in a small unit file (`.container`, `.pod`, `.volume`, `.network`, `.kube`...). At boot or on `systemctl daemon-reload`, the Quadlet generator turns it into a regular `.service`, and `systemd` handles the rest: start at boot, restart on failure, logs in the journal.
 
-These files are placed in `~/.config/containers/systemd/` (for user services) or `/etc/containers/systemd/` (for system services). `systemd` reads them, converts them into standard service files (`.service`), and manages the container's lifecycle (startup on boot, automatic restarts, etc.).
+| Scope | Unit files | Commands |
+|---|---|---|
+| Rootless (your user) | `~/.config/containers/systemd/` | `systemctl --user ...`, `journalctl --user ...` |
+| Rootful (system) | `/etc/containers/systemd/` | `systemctl ...` (as root) |
 
-### Key Feature: Automated Updates with `AutoUpdate=registry`
+The service name comes from the file name: `grafana.container` gives `grafana.service`.
 
-To ensure your services remain up-to-date without manual intervention, Quadlet simplifies the auto-update configuration.
+## Rootless essentials
 
-By adding the option `AutoUpdate=registry` within the `[Container]` section, you instruct Podman to check for a newer image with the same tag in the registry when the `podman auto-update` command is run. This feature is crucial for maintaining security and stability with minimal effort.
+These are the points that usually go wrong the first time:
 
-## Monitoring Examples with Quadlet
+- **Lingering**: without it, your user services stop when you log out and do not start at boot.
+  ```bash
+  sudo loginctl enable-linger $USER
+  ```
+- **File ownership**: in rootless mode, `root` in the container is your own user on the host, but any other UID (Grafana runs as `472`) maps to a sub-UID you cannot easily write to. `UserNS=keep-id:uid=472,gid=472` maps the container user to *you*, so the data directory stays yours.
+- **SELinux** (Fedora/RHEL): add `:Z` to bind mounts, otherwise the container gets `Permission denied`. It is ignored on systems without SELinux.
+- **No `[Install]` enable step**: generated units cannot be `systemctl enable`d. The `[Install]` section is what makes them start at boot; just `start` them once.
 
-Quadlet is perfectly suited for self-hosting and monitoring environments. Here are configuration examples for deploying Grafana and Uptime Kuma using Quadlet files, allowing you to manage them easily with `systemctl --user`.
+## Automatic updates
 
-### Grafana Container (`grafana.container`)
+`AutoUpdate=registry` labels the container so that `podman auto-update` pulls a newer image **with the same tag** and restarts the service. If the new container fails to start, Podman rolls back to the previous image.
 
-This file describes a standalone Grafana container with data persistence and automated image updates enabled.
+```bash
+systemctl --user enable --now podman-auto-update.timer   # daily check
+podman auto-update --dry-run                              # what would be updated?
+```
 
-  * **My implementation example:**  [cdivriotis97/podman-quadlet-grafana](https://www.google.com/search?q=https://github.com/cdivriotis97/podman-quadlet-grafana)
+:::caution[Pick the tag carefully]
+`AutoUpdate` follows the tag. `latest` can jump to a new major version with breaking changes. Prefer a major or minor tag (`louislam/uptime-kuma:2`, `grafana/grafana:13.3`) and bump it yourself after reading the release notes.
+:::
 
-<!-- end list -->
+## Example: Grafana
+
+Ansible role: [cdivriotis97/podman-quadlet-grafana](https://github.com/cdivriotis97/podman-quadlet-grafana)
 
 ```ini
-# File: ~/.config/containers/systemd/grafana.container
+# ~/.config/containers/systemd/grafana.container
+[Unit]
+Description=Grafana
 
 [Container]
-Image=grafana/grafana:latest
+Image=docker.io/grafana/grafana:13.3
 ContainerName=grafana
-Volume=%h/data/grafana:/var/lib/grafana:Z
 PublishPort=3000:3000
+UserNS=keep-id:uid=472,gid=472
+Volume=%h/data/grafana:/var/lib/grafana:Z
+Environment=TZ=Europe/Luxembourg
+# Optional: admin password from a Podman secret instead of plain text
+Secret=grafana-admin-password,type=env,target=GF_SECURITY_ADMIN_PASSWORD
 AutoUpdate=registry
 
 [Service]
-Restart=always
+Restart=on-failure
+TimeoutStartSec=300
 
 [Install]
 WantedBy=default.target
 ```
 
-### Uptime Kuma Container (`uptime-kuma.container`)
+The secret is created once, and never ends up in a file:
 
-Uptime Kuma is a popular, lightweight monitoring tool. Here is the simplified Quadlet configuration for its deployment.
+```bash
+read -rs PASS && printf '%s' "$PASS" | podman secret create grafana-admin-password -
+```
 
-  * **My implementation example:**  [cdivriotis97/podman-quadlet-uptime-kuma](https://github.com/cdivriotis97/podman-quadlet-uptime-kuma)
+## Example: Uptime Kuma
 
-<!-- end list -->
+Ansible role: [cdivriotis97/podman-quadlet-uptime-kuma](https://github.com/cdivriotis97/podman-quadlet-uptime-kuma)
 
 ```ini
-# File: ~/.config/containers/systemd/uptime-kuma.container
+# ~/.config/containers/systemd/uptime-kuma.container
+[Unit]
+Description=Uptime Kuma
 
 [Container]
-Image=louislam/uptime-kuma:2
+Image=docker.io/louislam/uptime-kuma:2
 ContainerName=uptime-kuma
-Volume=%h/data/uptime-kuma:/app/data:Z
 PublishPort=3001:3001
+Volume=%h/data/uptime-kuma:/app/data:Z
+Environment=TZ=Europe/Luxembourg
 AutoUpdate=registry
-Environment=NODE_ENV=production
 
 [Service]
-Restart=always
+Restart=on-failure
+TimeoutStartSec=300
 
 [Install]
 WantedBy=default.target
 ```
 
-### Deployment Steps (Common for both):
+Uptime Kuma runs as root in the image, which is your user on the host in rootless mode: no `UserNS` needed.
 
-1.  **Place the File:** Save the `.container` file in `~/.config/containers/systemd/`.
-2.  **Reload:** `systemctl --user daemon-reload`
-3.  **Start & Enable:** `systemctl --user enable --now [container_name].service` (e.g., `grafana.service`)
-4.  **Auto-Update:** Run `podman auto-update` periodically to check for and apply new image versions.
+## Deployment steps
 
-:::tip
+```bash
+mkdir -p ~/.config/containers/systemd ~/data/grafana
+cp grafana.container ~/.config/containers/systemd/
+systemctl --user daemon-reload          # Quadlet generates grafana.service
+systemctl --user start grafana          # pulls the image on first start
+systemctl --user status grafana
+journalctl --user -u grafana -f
+```
 
-Use `/usr/libexec/podman/quadlet --dryrun` to check any issue in the unit file.
+The Ansible roles above do all of this (plus lingering, the auto-update timer and the firewalld port):
+
+```bash
+ansible-galaxy collection install -r requirements.yml
+ansible-playbook grafana.yaml --ask-become-pass
+```
+
+:::tip[Debugging a unit]
+If the service does not exist after `daemon-reload`, the unit file has an error. Show what Quadlet generates, with its errors:
+
+```bash
+/usr/libexec/podman/quadlet -dryrun -user
+```
 :::

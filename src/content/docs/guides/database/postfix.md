@@ -37,7 +37,7 @@ app / cron / backup script
 
 myhostname = vps-xxxx.vps.ovh.net        # = PTR of the VPS IP
 mydomain = yourdomain.com
-myorigin = $mydomain
+myorigin = $myhostname                   # NOT $mydomain: see the pitfall below
 mydestination = $myhostname, vps-xxxx, localhost.$mydomain, localhost
 inet_interfaces = loopback-only
 smtp_address_preference = ipv4
@@ -58,6 +58,15 @@ mailbox (OVH MX, Google Workspace...). Keep your domain **out** of `mydestinatio
 elsewhere.
 
 Check: `postconf myhostname mydestination`
+:::
+
+:::caution[Pitfall: `myorigin = $mydomain` once the domain is out of `mydestination`]
+`myorigin` is appended to bare names: with `$mydomain`, a mail to `root` becomes `root@yourdomain.com`, which is
+no longer local, so `/etc/aliases` is skipped and the mail goes to your real MX (`550 5.1.1 User unknown`).
+Use `myorigin = $myhostname`: `root` becomes `root@vps-xxxx.vps.ovh.net`, local, so the alias applies. The
+`From` of outgoing mail is still `contact@yourdomain.com` thanks to the canonical/generic maps below.
+
+And make sure `contact@yourdomain.com` **exists** (a mailbox or a redirect): bounces and DMARC reports go there.
 :::
 
 ### Fixing the Sender Address (`/etc/postfix/canonical` and `/etc/postfix/generic`)

@@ -66,6 +66,7 @@ export default defineConfig({
           ['Quick Review - Logitech MX Keys Mini S & MX Master 3S', 'mx-series'],
         ]),
         group('AIX Cookbook', 'aix', [['Troubleshooting', 'troubleshooting'], ['Useful Commands', 'commands']]),
+        group('Solaris Cookbook', 'solaris', [['Useful Commands', 'commands']]),
         group('Linux Cookbook', 'linux', [
           ['Steam on Linux', 'steam'],
           ['CoreOS', 'coreos'],
@@ -77,6 +78,11 @@ export default defineConfig({
           ['KVM-QEMU-Libvirt', 'kvm-qemu-stack'],
           ["Use Let's encrypt with Nginx", 'lets-encrypt'],
           ['SSL-TLS cheatsheet', 'ssl_tls'],
+          ['Scripts', 'scripts'],
+        ]),
+        group('Ansible Cookbook', 'ansible', [
+          ['Useful Commands', 'commands'],
+          ['Playbooks', 'playbooks'],
         ]),
         group('Storage Cookbook', 'storage', [
           ['Backup Configuration with Ansible', 'backup_with_ansible'],
@@ -102,6 +108,7 @@ export default defineConfig({
           ['k3s + Argo CD on my VPS', 'k3s-argocd-vps'],
           ['OpenShift Troubleshooting', 'troubleshooting'],
           ['Tekton', 'tekton'],
+          ['oc Cheatsheet', 'oc-cheatsheet'],
           ['OpenShift Useful Commands', 'commands'],
         ]),
       ],

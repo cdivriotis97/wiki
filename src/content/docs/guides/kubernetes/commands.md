@@ -2,8 +2,8 @@
 title: "Useful Commands"
 ---
 
-**Check out my GitHub repository:**
-    [https://github.com/cdivriotis97/openshift-cheatsheet](https://github.com/cdivriotis97/openshift-cheatsheet)
+Basic day-to-day `oc` commands: see the [oc Cheatsheet](/guides/kubernetes/oc-cheatsheet/).
+This page holds my shell functions for deeper audits.
 
 
 # OpenShift Useful Functions

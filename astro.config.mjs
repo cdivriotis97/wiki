@@ -24,6 +24,7 @@ export default defineConfig({
       description: 'Constantin Divriotis | Playground',
       logo: { src: './src/assets/man.png' },
       favicon: '/favicon.ico',
+      pagination: false, // no Previous/Next links at the bottom of pages
       customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
       plugins: [starlightImageZoom()], // replaces mkdocs-glightbox
       social: [

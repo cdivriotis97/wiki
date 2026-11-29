@@ -22,8 +22,8 @@ export default defineConfig({
     starlight({
       title: 'Blog @cdivriotis97',
       description: 'Constantin Divriotis | Playground',
-      logo: { src: './src/assets/logo.svg' },
-      favicon: '/favicon.svg',
+      logo: { src: './src/assets/man.png' },
+      favicon: '/favicon.ico',
       customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
       plugins: [starlightImageZoom()], // replaces mkdocs-glightbox
       social: [
@@ -32,6 +32,10 @@ export default defineConfig({
       ],
       editLink: { baseUrl: 'https://github.com/cdivriotis97/wiki/edit/main/' },
       head: [
+        // Favicons generated from src/assets/man.png (Firefox also requests /favicon.ico directly).
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         // GoatCounter analytics (was in overrides/main.html)
         {
           tag: 'script',

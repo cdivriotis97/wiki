@@ -40,3 +40,26 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # After a push to main: point the argocd repo at the new image, so Argo CD deploys it within 3 minutes.
+  # Needs the secret ARGOCD_DEPLOY_KEY: private half of a deploy key with write access on cdivriotis97/argocd.
+  deploy:
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: deploy-wiki   # one bump at a time, in push order
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cdivriotis97/argocd
+          ssh-key: ${{ secrets.ARGOCD_DEPLOY_KEY }}
+      - name: Bump the wiki image tag
+        run: |
+          tag="sha-${GITHUB_SHA::7}"   # same short sha as docker/metadata-action
+          file=workloads/wiki/deployment.yaml
+          sed -i -E "s|(image: ghcr.io/cdivriotis97/wiki:)sha-[0-9a-f]+|\1${tag}|" "$file"
+          if git diff --quiet; then echo "Already on ${tag}"; exit 0; fi
+          git config user.name "wiki-ci"
+          git config user.email "wiki-ci@users.noreply.github.com"
+          git commit -am "wiki: deploy ${tag}" -m "From https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          git push

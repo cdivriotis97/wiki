@@ -2,7 +2,7 @@
 title: "Postfix Setup (Direct Send Mode) & Email Deliverability"
 ---
 
-## 1. Scope
+## Scope
 
 Postfix on a VPS that sends its own mail directly (no third-party SMTP relay): transactional emails
 (verification codes, notifications), root's system mail (cron, apt, fail2ban) and backup reports.
@@ -22,7 +22,7 @@ app / cron / backup script
 
 ---
 
-## 2. Postfix Configuration (`/etc/postfix/main.cf`)
+## Postfix Configuration (`/etc/postfix/main.cf`)
 
 ### Main Settings
 
@@ -110,9 +110,9 @@ echo "test" | mail -s "test for root" root     # should arrive in your inbox
 
 ---
 
-## 3. Mandatory DNS Records
+## Mandatory DNS Records
 
-### A. Reverse DNS (PTR)
+### Reverse DNS (PTR)
 
 * **Location**: VPS Provider Panel (e.g., OVH Cloud Manager > IP section).
 * **Function**: Maps the server's IP address back to a name. Receivers check that it exists and matches the HELO.
@@ -124,7 +124,7 @@ dig +short -x YOUR_VPS_IP        # PTR
 postconf myhostname              # must print the same name
 ```
 
-### B. SPF (Sender Policy Framework)
+### SPF (Sender Policy Framework)
 
 * **Location**: DNS Provider (TXT record).
 * **Function**: Authorizes the VPS IP address to send emails for the domain.
@@ -138,7 +138,7 @@ Value: v=spf1 ip4:YOUR_VPS_IP ~all
 
 *(Combined with external services if applicable: `v=spf1 ip4:YOUR_VPS_IP include:mx.ovh.com ~all`)*
 
-### C. DKIM (DomainKeys Identified Mail)
+### DKIM (DomainKeys Identified Mail)
 
 * **Location**: Generated via `opendkim-genkey` on the VPS, published as a TXT record.
 * **Function**: Digitally signs outgoing emails to verify authenticity.
@@ -149,7 +149,7 @@ Type: TXT
 Value: v=DKIM1; k=rsa; p=YOUR_GENERATED_PUBLIC_KEY
 ```
 
-### D. DMARC
+### DMARC
 
 * **Location**: DNS Provider (TXT record).
 * **Function**: Tells receivers what to do when **neither** SPF nor DKIM passes *and* matches the `From` domain.
@@ -169,7 +169,7 @@ both.
 
 ---
 
-## 4. OpenDKIM Setup & Troubleshooting
+## OpenDKIM Setup & Troubleshooting
 
 ### Installation & Key Generation
 
@@ -236,7 +236,7 @@ If Postfix logs report this error, OpenDKIM is either stopped or listening on a 
 
 ---
 
-## 5. Use case: backup reports by mail
+## Use case: backup reports by mail
 
 A nightly backup job (restic, run by a systemd timer) only needs `mail` from `mailutils` to report through this
 Postfix. The pattern: **a mail on every failure, plus a summary on the 1st of the month**. The monthly mail
@@ -269,7 +269,7 @@ of the run that failed.
 
 ---
 
-## 6. Verification Procedure
+## Verification Procedure
 
 1. **Logs** while sending a test mail:
    ```bash

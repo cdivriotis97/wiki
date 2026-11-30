@@ -12,7 +12,7 @@ Let's Encrypt is a free, automated, and open Certificate Authority (CA). The mos
 
 ## Installation and Setup
 
-### 1. Install Certbot
+### Install Certbot
 
 You need the Certbot client and the Nginx plugin.
 
@@ -26,7 +26,7 @@ sudo dnf install certbot python3-certbot-nginx
 
 ```
 
-### 2. Configure Nginx
+### Configure Nginx
 
 Ensure your Nginx server block (`/etc/nginx/sites-available/default` or similar) has the correct `server_name` defined:
 
@@ -38,7 +38,7 @@ server {
 
 ```
 
-### 3. Obtain the Certificate
+### Obtain the Certificate
 
 Run Certbot to fetch the certificate and automatically update your Nginx configuration.
 

@@ -1,5 +1,5 @@
 ---
-title: "systemd and their subsystems"
+title: "systemd and Its Subsystems"
 ---
 
 ![alt text](https://lcom.static.linuxfound.org/images/stories/41373/Systemd-components.png "Sys")
@@ -9,19 +9,19 @@ title: "systemd and their subsystems"
 
 systemd is a Linux initialization system and service manager that includes features like on-demand starting of daemons, mount and automount point maintenance, snapshot support, and processes tracking using Linux control groups. systemd provides a logging daemon and other tools and utilities to help with common system administration tasks.
 
-**The Linux Boot Process and systemd**
+## The Linux Boot Process and systemd
 
 Linux requires an initialization system during its boot and startup process. At the end of the boot process, the Linux kernel loads systemd and passes control over to it and the startup process begins. During this step, the kernel initializes the first user space process, the systemd init process with process ID 1, and then goes idle unless called again. systemd prepares the user space and brings the Linux host into an operational state by starting all other processes on the system.
 
 Below is a simplified overview of the entire Linux boot and startup process:
 
-1. The system powers up. 1 The BIOS does minimal hardware initialization and hands over control to the boot loader.
+1. The system powers up. The BIOS does minimal hardware initialization and hands over control to the boot loader.
 1. The boot loader calls the kernel.
 1. The kernel loads an initial RAM disk that loads the system drives and then looks for the root file system.
 1. Once the kernel is set up, it begins the systemd initialization system.
 1. systemd takes over and continues to mount the host’s file systems and start services.
 
-# hostnamed
+## hostnamed
 
 > Most of info comes from [hostnamed wiki](https://www.freedesktop.org/wiki/Software/systemd/hostnamed/)
 
@@ -29,13 +29,9 @@ This is a tiny daemon that can be used to control the host name and related mach
 
 1. The current host name (Example: dhcp-192-168-47-11)
 1. The static (configured) host name (Example: lennarts-computer)
-1. The static (configured) host name (Example: lennarts-computer)
-The pretty host name (Example: Lennart's Computer)
-1. The static (configured) host name (Example: lennarts-computer)
-1. The static (configured) host name (Example: lennarts-computer)
-A suitable icon name for the local host (Example: computer-laptop)
-1. The static (configured) host name (Example: lennarts-computer)
-A chassis type (Example: "tablet")
+1. The pretty host name (Example: Lennart's Computer)
+1. A suitable icon name for the local host (Example: computer-laptop)
+1. A chassis type (Example: "tablet")
 
 The daemon is accessible via D-Bus:
 
@@ -46,8 +42,6 @@ The daemon is accessible via D-Bus:
 `dbus introspect --system --dest org.freedesktop.hostname1 --object-path /org/freedesktop/hostname1`
 
 
-
-# Commands
 
 ## systemctl
 
@@ -66,7 +60,7 @@ The daemon is accessible via D-Bus:
 * `timer`: systemd timer.
 * Snapshot: systemd saved state
 
-### cheatset
+### Cheatsheet
 
 ```bash
 # systemctl start [name.service][
@@ -78,16 +72,17 @@ $ systemctl status [name.service]
 $ systemctl list-units --type service --all
 ```
 
-#### unit files
+### Unit Files
 
 `systemctl list-unit-files`
 
 `systemctl list-unit-files --type=service`
 
-## systemd-analyze blame
+## systemd-analyze
 
-> [Main docummentation page](https://www.freedesktop.org/software/systemd/man/systemd-analyze.html)
-### cheatset
+> [Main documentation page](https://www.freedesktop.org/software/systemd/man/systemd-analyze.html)
+
+### Cheatsheet
 
 ```bash
 $ systemd-analyze blame
@@ -105,7 +100,7 @@ You can check de state of an timer target, for example:
 `$ systemd-analyze verify /etc/systemd/system/my-db-backup.timer`
 
 
-# External reference
+## External Reference
 
 * ["What is systemd?" by Linode](https://www.linode.com/docs/quick-answers/linux-essentials/what-is-systemd/)
 * ["Understanding and using systemd" by www.linux.com"](https://www.linux.com/learn/understanding-and-using-systemd)

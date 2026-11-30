@@ -1,5 +1,5 @@
 ---
-title: "k3s + Argo CD on my VPS"
+title: "k3s + Argo CD on My VPS"
 description: "Moving a small personal VPS from Docker Compose to k3s, deployed with Argo CD (GitOps)."
 ---
 

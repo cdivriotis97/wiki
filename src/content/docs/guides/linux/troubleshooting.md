@@ -2,7 +2,7 @@
 title: "Troubleshooting"
 ---
 
-### Fix rpmdb: Thread died in Berkeley DB library
+## rpmdb: Thread died in Berkeley DB library
 If you are encountering this issue when using yum / dnf / rpm :
 ```ini
 rpmdb: Thread/process 277623/140429100390144 failed: Thread died in Berkeley DB library
@@ -25,7 +25,7 @@ yum clean all
 If the issue reoccurs, please follow the article : [https://access.redhat.com/solutions/3330211](https://access.redhat.com/solutions/3330211).
 
 
-### Failed to load SELinux policy, freezing
+## Failed to load SELinux policy, freezing
 [https://access.redhat.com/support/cases/#/case/02758766](https://access.redhat.com/support/cases/#/case/02758766).
 
 * **Press “e” at the boot screen to edit the startup parameters.
@@ -43,7 +43,7 @@ touch /.autorelabel
 init 6
 ```
 
-### Force fsck
+## Force fsck
 
 [https://access.redhat.com/solutions/1582803](hhttps://access.redhat.com/solutions/1582803)
 [https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/managing_monitoring_and_updating_the_kernel/configuring-kernel-command-line-parameters_managing-monitoring-and-updating-the-kernel#doc-wrapper](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/managing_monitoring_and_updating_the_kernel/configuring-kernel-command-line-parameters_managing-monitoring-and-updating-the-kernel#doc-wrapper)
@@ -65,7 +65,7 @@ reboot
 ```
 
 
-### Propagate ACL
+## Propagate ACL
 ```
 FILE=myfile
 getfacl -R $FILE > /tmp/acl-before-$(basename $FILE).out

@@ -1,10 +1,10 @@
 ---
-title: "Backup Brocade FOS configuration & IBM configuration devices with Ansible"
+title: "Back Up Brocade FOS & IBM Storage Configuration with Ansible"
 ---
 
 This outlines the primary commands to back up the devices; however, the Ansible tasks for local data persistence and file generation are omitted.
 
-### Brocade FOS
+## Brocade FOS
 To backup Brocade FOS :
 ```ini
     - name: "Define context depending on brocade name"
@@ -27,7 +27,7 @@ To backup Brocade FOS :
       delegate_to: localhost
 ```
 
-### IBM storage
+## IBM Storage
 To backup IBM storage :
 ```ini
     - name: "Trigger the configuration backup (svcconfig backup)"
@@ -46,6 +46,6 @@ To backup IBM storage :
 :::
   
 
-### SANnav
+## SANnav
 SANnav can create a daily backup. 
 Do not forget to push this backup outside SANnav.

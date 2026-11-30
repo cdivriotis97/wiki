@@ -3,7 +3,7 @@
 "use strict";
 
 module.exports = {
-  names: ["heading-style"],
+  names: ["wiki-headings"],
   description: "Headings: no numbering, no bold, no trailing colon",
   tags: ["headings"],
   parser: "none",

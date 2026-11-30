@@ -9,8 +9,8 @@
     "MD019": true,                  // only one space after the #
     "MD023": true,                  // headings start at the beginning of the line
     "MD025": true,                  // the page title comes from the frontmatter: no # heading in the body
-    "heading-style": true           // custom rule below
+    "wiki-headings": true           // custom rule below
   },
-  "customRules": ["./.markdownlint/heading-style.cjs"],
+  "customRules": ["./.markdownlint/wiki-headings.cjs"],
   "globs": ["src/content/docs/**/*.{md,mdx}"]
 }

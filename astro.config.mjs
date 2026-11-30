@@ -7,7 +7,7 @@ import rehypeKatex from 'rehype-katex';
 
 // Sidebar groups: pages come from each folder, sorted by `sidebar.order` in their frontmatter,
 // labelled with their title (or `sidebar.label`). A new page shows up without touching this file.
-const group = (label, dir) => ({ label, collapsed: true, autogenerate: { directory: `guides/${dir}` } });
+const group = (label, dir) => ({ label, collapsed: true, items: [{ autogenerate: { directory: `guides/${dir}` } }] });
 
 export default defineConfig({
   site: 'https://wiki.cdivriotis97.eu',

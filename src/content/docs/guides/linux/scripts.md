@@ -1,6 +1,8 @@
 ---
 title: "Scripts"
 description: "Disk resize, Oracle memory check, JSON/YAML converters"
+sidebar:
+  order: 2
 ---
 
 Copy a script to the host, `chmod +x` it, run it as root when it says so.

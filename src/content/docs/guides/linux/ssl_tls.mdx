@@ -1,5 +1,8 @@
 ---
 title: "SSL/TLS Certificates Cheatsheet"
+description: "Inspect, convert and generate certificates and keys with OpenSSL"
+sidebar:
+  order: 3
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -125,7 +128,7 @@ openssl s_client -connect [www.google.com:443](https://www.google.com:443)
 
 ```
 
-### Verify if a Key matches a Certificate
+### Verify If a Key Matches a Certificate
 
 To ensure a private key belongs to a specific certificate, compare the MD5 hash of the modulus:
 

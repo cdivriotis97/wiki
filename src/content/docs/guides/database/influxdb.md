@@ -1,5 +1,8 @@
 ---
 title: "InfluxDB Operations Guide"
+description: "InfluxDB databases, retention policies, writes, deletes and backups"
+sidebar:
+  order: 1
 ---
 
 This guide covers essential operations for managing InfluxDB, including database creation, data manipulation, and best practices.

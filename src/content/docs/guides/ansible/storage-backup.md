@@ -1,5 +1,8 @@
 ---
 title: "Back Up Brocade FOS & IBM Storage Configuration with Ansible"
+description: "Back up Brocade FOS, IBM storage and SANnav configurations with Ansible"
+sidebar:
+  order: 4
 ---
 
 This outlines the primary commands to back up the devices; however, the Ansible tasks for local data persistence and file generation are omitted.

@@ -1,5 +1,8 @@
 ---
 title: "Troubleshooting"
+description: "Storage and backup issues I ran into and how I fixed them"
+sidebar:
+  order: 99
 ---
 
 ## TSM

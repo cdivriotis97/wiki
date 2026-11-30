@@ -1,5 +1,8 @@
 ---
 title: "Learn Tekton"
+description: "Tutorials to learn Tekton and OpenShift Pipelines"
+sidebar:
+  order: 11
 ---
 
 If you are new to Tekton there are some great tutorials to get you started. 

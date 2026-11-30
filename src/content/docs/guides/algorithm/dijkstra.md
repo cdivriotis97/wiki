@@ -1,5 +1,8 @@
 ---
 title: "Dijkstra's Shortest Path Algorithm"
+description: "Shortest path in a weighted graph, the core of OSPF and IS-IS"
+sidebar:
+  order: 2
 ---
 
 Dijkstra's algorithm is a fundamental graph theory algorithm used to find the shortest path from a starting node (the source) to all other nodes in a weighted graph.

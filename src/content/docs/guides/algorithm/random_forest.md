@@ -1,5 +1,8 @@
 ---
 title: "Random Forest Algorithm"
+description: "Bagging decision trees for robust classification and regression"
+sidebar:
+  order: 4
 ---
 
 The **Random Forest** is a powerful ensemble learning method used for both classification and regression. It operates by constructing a multitude of decision trees at training time.

@@ -1,6 +1,8 @@
 ---
 title: "k3s + Argo CD on My VPS"
 description: "Moving a small personal VPS from Docker Compose to k3s, deployed with Argo CD (GitOps)."
+sidebar:
+  order: 10
 ---
 
 My personal VPS used to run a handful of apps with Docker Compose behind nginx and certbot. I moved everything to a single-node **k3s** cluster, deployed with **Argo CD**. The goal was mostly to learn Kubernetes and GitOps outside of OpenShift, on something I am allowed to break.
@@ -15,7 +17,7 @@ My personal VPS used to run a handful of apps with Docker Compose behind nginx a
 - **Storage** is `local-path`: plain folders on the disk. The StorageClass uses `reclaimPolicy: Retain` and the PVCs carry `argocd.argoproj.io/sync-options: Prune=false`, so neither a deleted PVC nor Argo CD can wipe data.
 - Only 80, 443 and SSH are open. The Kubernetes API is not reachable from outside.
 
-## Two repos
+## Two Repos
 
 | Repo | Describes | Applied by |
 |---|---|---|
@@ -34,7 +36,7 @@ Argo CD was installed once with `helm install`, then an `argocd` Application too
 
 **Renovate** opens a PR when an image or chart has a new version. Nothing is merged automatically: I read the release notes and merge, then Argo CD deploys. This wiki works the same way: a push builds an image on GitHub Actions (`ghcr.io/…/wiki:sha-<commit>`), and I bump the tag in the `argocd` repo.
 
-## Migration, step by step
+## Migration, Step by Step
 
 1. **Install k3s** with `servicelb` disabled (nginx still held 80/443) and Secret encryption on. Allow the pod and service CIDRs (`10.42.0.0/16`, `10.43.0.0/16`) in UFW, otherwise CoreDNS cannot reach the API.
 2. **Install Argo CD** and apply `bootstrap/hub.yaml`. Dex and notifications disabled to save RAM.
@@ -43,7 +45,7 @@ Argo CD was installed once with `helm install`, then an `argocd` Application too
 5. **Switch traffic** app by app: nginx first proxied to Traefik's ClusterIP; once everything was in k3s, Traefik took ports 80/443 and nginx + certbot were removed.
 6. **Clean up**: archive and delete the old Docker apps, then set up nightly backups (restic: PVC files, a Postgres dump, consistent SQLite copies, and the k3s keys needed to rebuild the cluster).
 
-## Lessons learned
+## Lessons Learned
 
 :::caution[Stop the old app last]
 I stopped the Docker containers before the new path was ready: two sites were down for about an hour. Correct order: copy the data, check the new version, **then** stop the old one and switch immediately.

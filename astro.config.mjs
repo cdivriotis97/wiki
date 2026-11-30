@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightImageZoom from 'starlight-image-zoom';
+import starlightThemeNord from 'starlight-theme-nord';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
@@ -28,13 +29,14 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: 'Blog @cdivriotis97',
+      title: 'Wiki @cdivriotis97',
       description: 'Constantin Divriotis | Playground',
       logo: { src: './src/assets/man.png' },
       favicon: '/favicon.ico',
       pagination: false, // no Previous/Next links at the bottom of pages
       customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
-      plugins: [starlightImageZoom()], // replaces mkdocs-glightbox
+      // Nord theme (colors + Nord code highlighting), image zoom (replaces mkdocs-glightbox)
+      plugins: [starlightThemeNord(), starlightImageZoom()],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/cdivriotis97' },
         { icon: 'mastodon', label: 'Mastodon', href: 'https://mastodon.social/@cdivriotis' },

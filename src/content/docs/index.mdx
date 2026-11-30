@@ -1,0 +1,50 @@
+---
+title: "Home"
+description: "Personal technical notes, labs and cheatsheets"
+template: splash
+hero:
+  title: "Wiki @cdivriotis97"
+  tagline: "Personal notes of a UNIX administrator: commands, cheatsheets, labs and fixes I don't want to search for twice."
+  image:
+    file: ../../assets/man.png
+  actions:
+    - text: Linux Cookbook
+      link: /guides/linux/commands/
+      icon: right-arrow
+    - text: My CV
+      link: /guides/miscellaneous/cv/
+      icon: document
+      variant: minimal
+    - text: GitHub
+      link: https://github.com/cdivriotis97
+      icon: github
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+These are my personal notes, not linked with any company or product.
+
+Since it’s hard to keep everything in mind, I note down the main ideas here and keep the details for later reference, building a personal knowledge base that prevents me from having to look up the same information again and again.
+
+{/* Feel free to contribute and submit a PR if you find any issue or would like to contribute. */}
+
+:::caution[Risk]
+You can use/follow those steps with your own risks, without any warranty, otherwise it will be very explicit on the description the risks and how to mitigate it.
+:::
+
+## Cookbooks
+
+<CardGrid>
+  <LinkCard title="🐧 Linux" href="/guides/linux/commands/" description="Commands, scripts, TLS, SSH, systemd, Podman Quadlet, CoreOS, KVM." />
+  <LinkCard title="☸️ Kubernetes" href="/guides/kubernetes/oc-cheatsheet/" description="oc cheatsheet, OpenShift audit functions, k3s + Argo CD, Tekton, troubleshooting." />
+  <LinkCard title="🤖 Ansible" href="/guides/ansible/commands/" description="Commands, ready-to-use playbooks, network and storage configuration backups." />
+  <LinkCard title="🌐 Network" href="/guides/network/network-cheatsheet/" description="Linux, Cisco and Juniper essentials, routing, Brocade SAN zoning." />
+  <LinkCard title="💾 Storage" href="/guides/storage/troubleshooting/" description="Storage and backup troubleshooting." />
+  <LinkCard title="📈 Monitoring" href="/guides/monitoring/zabbix/" description="Zabbix." />
+  <LinkCard title="🗄️ Database" href="/guides/database/influxdb/" description="InfluxDB operations, Postfix and mail deliverability." />
+  <LinkCard title="🖥️ AIX" href="/guides/aix/commands/" description="Commands, LVM, NIM, SMIT and troubleshooting." />
+  <LinkCard title="☀️ Solaris" href="/guides/solaris/commands/" description="Commands, ZFS, zones, LDoms, SMF." />
+  <LinkCard title="🧮 Algorithms" href="/guides/algorithm/algohome/" description="Dijkstra, decision trees and random forests, seen from networking." />
+  <LinkCard title="📝 Miscellaneous" href="/guides/miscellaneous/notes/" description="My roadmap, the apps I love, my CV and a hardware review." />
+</CardGrid>

@@ -1,6 +1,8 @@
 ---
 title: "Useful Commands"
 description: "Ansible inventory, ad-hoc, playbook, vault and galaxy commands"
+sidebar:
+  order: 1
 ---
 
 Commands I use every day. Ready-to-use playbooks (VMware, LVM, EPEL): see [Playbooks](/guides/ansible/playbooks/). `<...>` = to replace.
@@ -29,7 +31,7 @@ webservers
 dbservers
 ```
 
-## Ad-hoc commands
+## Ad-Hoc Commands
 
 One-liner tasks, without a playbook: `ansible <pattern> -m <module> -a "<args>"`.
 
@@ -68,7 +70,7 @@ ansible-playbook <playbook.yml> -e @vars.yml              # extra vars from a fi
 A failed run prints the hosts that failed: re-run only them with `-l @<playbook>.retry` when
 `retry_files_enabled = True` in `ansible.cfg` (off by default).
 
-## Facts and variables
+## Facts and Variables
 
 ```bash
 ansible <host> -m ansible.builtin.setup | less                     # every fact of a host
@@ -95,7 +97,7 @@ ansible-playbook <playbook.yml> --vault-password-file ~/.vault_pass   # chmod 60
 
 Several passwords (e.g. dev and prod): `--vault-id dev@prompt --vault-id prod@~/.vault_prod`.
 
-## Roles and collections
+## Roles and Collections
 
 ```bash
 ansible-galaxy role init <role_name>                 # skeleton: tasks/, handlers/, defaults/, templates/...
@@ -116,7 +118,7 @@ roles:
   - name: geerlingguy.docker
 ```
 
-## Documentation, lint, config
+## Documentation, Lint, Config
 
 ```bash
 ansible-doc ansible.builtin.copy           # module documentation, with examples at the end
@@ -128,7 +130,7 @@ ansible-config dump --only-changed         # settings that differ from the defau
 ansible all -u ansible -m ansible.builtin.ping   # test with a given remote user
 ```
 
-## Ready-to-use playbooks
+## Ready-to-Use Playbooks
 
 Full code on the [Playbooks](/guides/ansible/playbooks/) page; each playbook explains its usage in its header.
 

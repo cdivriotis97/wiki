@@ -1,14 +1,17 @@
 ---
 title: "My Notes"
+description: "My roadmap and the software I used and liked along the way"
+sidebar:
+  order: 2
 ---
 
-## Current roadmap
+## Current Roadmap
 
 * GitHub to [Codeberg](https://codeberg.org/) migration
 * Full Proxmox automation via Terraform & Ansible
 * Implementing Monitoring as Code (MaC) with Zabbix
 
-## Apps that I love
+## Apps That I Love
 
 Software I used and liked along the way, mostly open source.
 

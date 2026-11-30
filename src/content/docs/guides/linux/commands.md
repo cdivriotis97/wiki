@@ -1,11 +1,13 @@
 ---
 title: "Useful Commands"
 description: "Day-to-day Linux administration commands (RHEL and Debian families)"
+sidebar:
+  order: 1
 ---
 
 Day-to-day Linux administration commands (RHEL/Rocky/Alma and Debian/Ubuntu). `<...>` = to replace.
 
-## Disk space
+## Disk Space
 
 ```bash
 df -hT                          # filesystems: size, used, type
@@ -17,7 +19,7 @@ find / -xdev -type f -size +500M -exec ls -lh {} + 2>/dev/null   # files over 50
 lsof +L1                        # deleted files still held open (space not freed until the process restarts)
 ```
 
-## Disks, LVM and resizing
+## Disks, LVM and Resizing
 
 ```bash
 lsblk -f                        # disks, partitions, LVM, filesystems, mount points
@@ -75,7 +77,7 @@ rsync -avP -e 'ssh -p <port>' <src>/ <user>@<host>:<dst>/   # resumable, only se
 
 JSON / YAML: `jq . file.json` (pretty print), [`json2yaml.py` and `yaml2json.py`](/guides/linux/scripts/#json2yamlpy-and-yaml2jsonpy).
 
-## Processes and performance
+## Processes and Performance
 
 ```bash
 htop                            # htop -p <pid>,<pid> to watch some processes only
@@ -89,7 +91,7 @@ lsof -p <pid>                   # files and sockets opened by a process
 strace -fp <pid> -e trace=file  # what a process is doing (files)
 ```
 
-## systemd and logs
+## systemd and Logs
 
 ```bash
 systemctl status <unit>
@@ -195,7 +197,7 @@ dnf versionlock add <package>   # freeze a package version; dnf versionlock list
 needs-restarting -r             # does the system need a reboot after updates? (dnf-utils)
 ```
 
-## Users and security
+## Users and Security
 
 ```bash
 id <user>; getent passwd <user>
@@ -207,7 +209,7 @@ last -n 20; lastb -n 20         # last logins / failed logins
 sudo -l -U <user>               # what a user may run with sudo
 ```
 
-## Shell history
+## Shell History
 
 ```bash
 history -d <line>               # delete one line (e.g. a password typed by mistake)
@@ -226,7 +228,7 @@ mailq                           # mails waiting in the queue (should be empty)
 tail -f /var/log/maillog        # RHEL (/var/log/mail.log on Debian/Ubuntu)
 ```
 
-## Zabbix agent
+## Zabbix Agent
 
 ```bash
 zabbix_agentd -V                # (zabbix_agent2 -V for agent 2)

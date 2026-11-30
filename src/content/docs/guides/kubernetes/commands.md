@@ -1,5 +1,8 @@
 ---
-title: "Useful Commands"
+title: "OpenShift Useful Commands"
+description: "My oc shell functions for deeper OpenShift audits"
+sidebar:
+  order: 2
 ---
 
 Basic day-to-day `oc` commands: see the [oc Cheatsheet](/guides/kubernetes/oc-cheatsheet/).

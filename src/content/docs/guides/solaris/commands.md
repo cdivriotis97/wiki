@@ -1,6 +1,8 @@
 ---
 title: "Useful Commands"
 description: "Day-to-day Solaris 11 administration commands"
+sidebar:
+  order: 1
 ---
 
 Day-to-day Solaris 11 administration commands. `<...>` = to replace.
@@ -100,7 +102,7 @@ ldm list-spconfig           # configurations saved on the service processor
 ldm add-spconfig <name>     # save the current one (do it after every change, or it is lost at power-cycle)
 ```
 
-## Packages and boot environments
+## Packages and Boot Environments
 
 ```sh
 pkg list | grep <name>
@@ -111,7 +113,7 @@ beadm list                  # boot environments (N = now, R = on reboot)
 beadm activate <be>         # roll back: boot an older one next time
 ```
 
-## Hardware and faults
+## Hardware and Faults
 
 ```sh
 fmadm faulty                # faults diagnosed by the Fault Manager

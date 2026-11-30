@@ -1,5 +1,8 @@
 ---
 title: "systemd and Its Subsystems"
+description: "What systemd is, hostnamed, systemctl and systemd-analyze"
+sidebar:
+  order: 11
 ---
 
 ![alt text](https://lcom.static.linuxfound.org/images/stories/41373/Systemd-components.png "Sys")

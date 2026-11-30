@@ -1,5 +1,8 @@
 ---
 title: "Troubleshooting"
+description: "Linux issues I ran into and how I fixed them"
+sidebar:
+  order: 99
 ---
 
 ## rpmdb: Thread died in Berkeley DB library

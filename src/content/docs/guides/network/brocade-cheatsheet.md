@@ -1,5 +1,8 @@
 ---
 title: "Brocade SAN Switch Cheatsheet"
+description: "Brocade FOS: system, ports, zoning and fabric troubleshooting"
+sidebar:
+  order: 2
 ---
 
 ## System Management

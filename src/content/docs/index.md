@@ -1,5 +1,6 @@
 ---
 title: "Home"
+description: "Personal technical notes, labs and cheatsheets"
 ---
 
 This is my personal notes, not linked with any company or product.

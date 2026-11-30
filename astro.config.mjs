@@ -5,12 +5,9 @@ import starlightImageZoom from 'starlight-image-zoom';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
-// Sidebar groups, in the same order as the old MkDocs `nav:`.
-const group = (label, dir, items) => ({
-  label,
-  collapsed: true,
-  items: items.map(([text, slug]) => ({ label: text, slug: `guides/${dir}/${slug}` })),
-});
+// Sidebar groups: pages come from each folder, sorted by `sidebar.order` in their frontmatter,
+// labelled with their title (or `sidebar.label`). A new page shows up without touching this file.
+const group = (label, dir) => ({ label, collapsed: true, autogenerate: { directory: `guides/${dir}` } });
 
 export default defineConfig({
   site: 'https://wiki.cdivriotis97.eu',
@@ -21,6 +18,9 @@ export default defineConfig({
     '/guides/openshift/commands': '/guides/kubernetes/commands',
     // Postfix moved from the Linux Cookbook to the Database Cookbook.
     '/guides/linux/postfix': '/guides/database/postfix',
+    // The backup pages moved to the Ansible Cookbook.
+    '/guides/network/backup_with_ansible': '/guides/ansible/network-backup',
+    '/guides/storage/backup_with_ansible': '/guides/ansible/storage-backup',
   },
   markdown: {
     remarkPlugins: [remarkMath],
@@ -40,6 +40,7 @@ export default defineConfig({
         { icon: 'mastodon', label: 'Mastodon', href: 'https://mastodon.social/@cdivriotis' },
       ],
       editLink: { baseUrl: 'https://github.com/cdivriotis97/wiki/edit/main/' },
+      lastUpdated: true, // date of the last git commit of each page (needs the git history in the build)
       head: [
         // Favicons generated from src/assets/man.png (Firefox also requests /favicon.ico directly).
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' } },
@@ -60,57 +61,17 @@ export default defineConfig({
       components: { Footer: './src/components/Footer.astro' },
       sidebar: [
         { label: 'Home', slug: 'index' },
-        group('Miscellaneous', 'miscellaneous', [
-          ['My CV', 'cv'],
-          ['My Notes', 'notes'],
-          ['Quick Review - Logitech MX Keys Mini S & MX Master 3S', 'mx-series'],
-        ]),
-        group('AIX Cookbook', 'aix', [['Troubleshooting', 'troubleshooting'], ['Useful Commands', 'commands']]),
-        group('Solaris Cookbook', 'solaris', [['Useful Commands', 'commands']]),
-        group('Linux Cookbook', 'linux', [
-          ['Steam on Linux', 'steam'],
-          ['CoreOS', 'coreos'],
-          ['Podman Quadlet', 'podman-quadlet'],
-          ['Troubleshooting', 'troubleshooting'],
-          ['Useful Commands', 'commands'],
-          ['SSH', 'ssh'],
-          ['Systemd', 'systemd'],
-          ['KVM-QEMU-Libvirt', 'kvm-qemu-stack'],
-          ["Use Let's encrypt with Nginx", 'lets-encrypt'],
-          ['SSL-TLS cheatsheet', 'ssl_tls'],
-          ['Scripts', 'scripts'],
-        ]),
-        group('Ansible Cookbook', 'ansible', [
-          ['Useful Commands', 'commands'],
-          ['Playbooks', 'playbooks'],
-        ]),
-        group('Storage Cookbook', 'storage', [
-          ['Backup Configuration with Ansible', 'backup_with_ansible'],
-          ['Troubleshooting', 'troubleshooting'],
-        ]),
-        group('Monitoring Cookbook', 'monitoring', [['Zabbix', 'zabbix']]),
-        group('Network Cookbook', 'network', [
-          ['Backup Configuration with Ansible', 'backup_with_ansible'],
-          ['Network Cheatsheet', 'network-cheatsheet'],
-          ['Brocade SAN Cheatsheet', 'brocade-cheatsheet'],
-        ]),
-        group('Database Cookbook', 'database', [
-          ['InfluxDB', 'influxdb'],
-          ['Postfix', 'postfix'],
-        ]),
-        group('Algorithms Cookbook', 'algorithm', [
-          ['AlGoHome', 'algohome'],
-          ['Dijkstra', 'dijkstra'],
-          ['Decision Tree', 'decision_tree'],
-          ['Random Forest', 'random_forest'],
-        ]),
-        group('Kubernetes Cookbook', 'kubernetes', [
-          ['k3s + Argo CD on my VPS', 'k3s-argocd-vps'],
-          ['OpenShift Troubleshooting', 'troubleshooting'],
-          ['Tekton', 'tekton'],
-          ['oc Cheatsheet', 'oc-cheatsheet'],
-          ['OpenShift Useful Commands', 'commands'],
-        ]),
+        group('Miscellaneous', 'miscellaneous'),
+        group('AIX Cookbook', 'aix'),
+        group('Solaris Cookbook', 'solaris'),
+        group('Linux Cookbook', 'linux'),
+        group('Ansible Cookbook', 'ansible'),
+        group('Storage Cookbook', 'storage'),
+        group('Monitoring Cookbook', 'monitoring'),
+        group('Network Cookbook', 'network'),
+        group('Database Cookbook', 'database'),
+        group('Algorithms Cookbook', 'algorithm'),
+        group('Kubernetes Cookbook', 'kubernetes'),
       ],
     }),
   ],

@@ -1,0 +1,16 @@
+// Heading rules of the wiki, checked on every pull request (.github/workflows/lint.yml).
+// Only structure is checked, not the writing style: everything else is off.
+{
+  "config": {
+    "default": false,
+    "MD001": true,                  // heading levels go up one at a time (## then ###, never ## then ####)
+    "MD003": { "style": "atx" },    // headings written with #
+    "MD018": true,                  // a space after the #
+    "MD019": true,                  // only one space after the #
+    "MD023": true,                  // headings start at the beginning of the line
+    "MD025": true,                  // the page title comes from the frontmatter: no # heading in the body
+    "heading-style": true           // custom rule below
+  },
+  "customRules": ["./.markdownlint/heading-style.cjs"],
+  "globs": ["src/content/docs/**/*.{md,mdx}"]
+}

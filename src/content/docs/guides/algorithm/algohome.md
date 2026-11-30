@@ -1,5 +1,8 @@
 ---
-title: "Algorithms Cookbook"
+title: "Algorithms Overview"
+description: "What each algorithm of this cookbook is used for in networking"
+sidebar:
+  order: 1
 ---
 
 ## Use Cases

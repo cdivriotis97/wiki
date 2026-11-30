@@ -1,6 +1,8 @@
 ---
 title: "Playbooks"
 description: "Ready-to-use playbooks: EPEL, VMware (power, snapshots, CPU/RAM, disk), LVM resize"
+sidebar:
+  order: 2
 ---
 
 Copy them keeping the same tree (`vmware/vars/vcenter.yaml` is loaded by every VMware playbook). How to run each one is in its header.
@@ -456,7 +458,7 @@ vcenter_validate_certs: false     # true once the vCenter certificate is trusted
         msg: "Now grow the partition/LVM inside the guest: volume_manager/tpl-extend-root.yaml (or resize.sh)"
 ```
 
-## LVM inside the guest
+## LVM Inside the Guest
 
 ### `volume_manager/tpl-extend-root.yaml`
 

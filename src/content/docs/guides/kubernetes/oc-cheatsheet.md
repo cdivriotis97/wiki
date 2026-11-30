@@ -1,6 +1,8 @@
 ---
 title: "oc Cheatsheet"
 description: "Day-to-day oc / kubectl commands for OpenShift 4"
+sidebar:
+  order: 1
 ---
 
 Day-to-day `oc` commands (OpenShift 4.x). Almost every `oc` command also works with `kubectl` on any Kubernetes
@@ -9,7 +11,7 @@ cluster; the OpenShift-only ones are marked **(OCP)**. `<...>` = to replace.
 My shell functions for deeper audits (failing pods, node images, egress, etcd, terminating namespaces...):
 [Useful Commands](/guides/kubernetes/commands/).
 
-## Login and context
+## Login and Context
 
 ```bash
 oc login https://api.<cluster>:6443 -u <user>      # (OCP) or --token=<token> (copy it from the console: "Copy login command")
@@ -20,7 +22,7 @@ oc project <project>                               # (OCP) switch project (= kub
 oc projects                                        # (OCP) projects I can see
 ```
 
-## Projects and objects
+## Projects and Objects
 
 ```bash
 oc new-project <project>                           # (OCP) = namespace + default rights
@@ -34,7 +36,7 @@ oc explain deployment.spec.strategy                # documentation of a field
 oc delete pod <pod>                                # a Deployment/StatefulSet recreates it
 ```
 
-## Pods: logs, shell, debug
+## Pods: Logs, Shell, Debug
 
 ```bash
 oc logs <pod>                                      # -c <container> if several, -f to follow
@@ -53,7 +55,7 @@ Pod states: `Pending` = not scheduled (resources, node selector, PVC) → `descr
 `ImagePullBackOff` = image name/registry/pull secret; `CrashLoopBackOff` = the app exits → `logs --previous`;
 `CreateContainerConfigError` = missing ConfigMap/Secret key.
 
-## Deployments and rollouts
+## Deployments and Rollouts
 
 ```bash
 oc get deploy,sts,ds -n <project>
@@ -68,7 +70,7 @@ oc rollout restart deploy/<deployment>             # restart every pod, one by o
 oc autoscale deploy/<deployment> --min=2 --max=5 --cpu-percent=80
 ```
 
-## Network: services, routes
+## Network: Services, Routes
 
 ```bash
 oc get svc,endpoints -n <project>                  # no endpoints = the selector matches no ready pod
@@ -89,7 +91,7 @@ oc describe pvc <pvc>                              # Pending: why (no StorageCla
 oc set volume deploy/<deployment> --add --name=data -t pvc --claim-name=<pvc> --claim-size=10Gi -m /data   # (OCP)
 ```
 
-## Configuration and secrets
+## Configuration and Secrets
 
 ```bash
 oc create configmap <name> --from-file=app.conf --from-literal=KEY=value
@@ -128,7 +130,7 @@ oc debug node/<node>                               # (OCP) shell on the node, th
 oc adm node-logs <node> -u kubelet                 # (OCP) kubelet logs (-u crio for the runtime)
 ```
 
-## Cluster health and upgrades
+## Cluster Health and Upgrades
 
 ```bash
 oc get clusterversion                              # (OCP) version, upgrade in progress?
@@ -141,7 +143,7 @@ oc adm must-gather                                 # (OCP) full diagnostic archi
 oc adm inspect co/<operator>                       # (OCP) smaller: one operator
 ```
 
-## Builds and images
+## Builds and Images
 
 ```bash
 oc new-app <git_url>                               # (OCP) build from source (S2I) + deployment + service
@@ -152,7 +154,7 @@ oc tag <project>/<is>:<tag> <project>/<is>:prod    # (OCP) promote an image
 oc image info <image>                              # (OCP) layers, digest, architecture
 ```
 
-## Output tricks
+## Output Tricks
 
 ```bash
 oc get pods -o yaml                                # full object (-o json)

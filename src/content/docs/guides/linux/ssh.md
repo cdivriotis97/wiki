@@ -1,5 +1,8 @@
 ---
 title: "SSH on Linux"
+description: "Harden the SSH server and client, tunnels and port forwarding"
+sidebar:
+  order: 10
 ---
 
 When you deploy a new Virtual Private Server (VPS), it usually comes with default settings that prioritize compatibility over security. In an era of constant automated attacks, these defaults are a liability. Based on the security principles shared by [Gammenion](https://gammenion.github.io/post/ssh-hardening/), this guide explains how to secure your SSH gateway for both the server and the client.
@@ -93,7 +96,7 @@ Now just open the http://localhost:9000
 
 Now the remote server could access you local app on remote address localhost:9000
 
-## Port forwarding
+## Port Forwarding
 
 - Expose local port 2222, forwarding to `10.0.0.179:22` using the remote server  `54.82.45.10`:
 

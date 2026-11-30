@@ -1,5 +1,8 @@
 ---
 title: "Postfix Setup (Direct Send Mode) & Email Deliverability"
+description: "Postfix sending its own mail from a VPS: SPF, DKIM, DMARC, PTR and checks"
+sidebar:
+  order: 2
 ---
 
 ## Scope
@@ -92,7 +95,7 @@ sudo postmap /etc/postfix/canonical /etc/postfix/generic
 sudo systemctl reload postfix
 ```
 
-### Receiving root's mail (`/etc/aliases`)
+### Receiving Root's Mail (`/etc/aliases`)
 
 Without an alias, everything cron, apt or fail2ban sends to `root` piles up in `/var/mail/root` and nobody reads
 it. Forward it to a real address:
@@ -236,7 +239,7 @@ If Postfix logs report this error, OpenDKIM is either stopped or listening on a 
 
 ---
 
-## Use case: backup reports by mail
+## Use Case: Backup Reports by Mail
 
 A nightly backup job (restic, run by a systemd timer) only needs `mail` from `mailutils` to report through this
 Postfix. The pattern: **a mail on every failure, plus a summary on the 1st of the month**. The monthly mail

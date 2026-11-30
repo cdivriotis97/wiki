@@ -1,5 +1,8 @@
 ---
 title: "Fedora CoreOS (FCOS)"
+description: "Immutable Fedora CoreOS: Butane, Ignition, rpm-ostree and Quadlet"
+sidebar:
+  order: 13
 ---
 
 Fedora CoreOS is a minimal, container-focused operating system designed for secure, scalable deployments. It operates on an **immutable root filesystem** and follows a **declarative provisioning** model.

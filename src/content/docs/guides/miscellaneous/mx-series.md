@@ -1,5 +1,8 @@
 ---
-title: "My Experience: Logitech MX Keys Mini S & MX Master 3S"
+title: "Review: Logitech MX Keys Mini S & MX Master 3S"
+description: "My experience with the Logitech MX Keys Mini S keyboard and MX Master 3S mouse"
+sidebar:
+  order: 3
 ---
 
 ## Comfort & Build

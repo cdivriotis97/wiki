@@ -1,5 +1,8 @@
 ---
 title: "Decision Tree Classification"
+description: "Classification with a decision tree: entropy and information gain"
+sidebar:
+  order: 3
 ---
 
 Decision trees are supervised learning algorithms used to classify data by asking a series of logical questions.

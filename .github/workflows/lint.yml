@@ -1,0 +1,35 @@
+# Checks run on every pull request (and on main):
+#   markdown: heading rules (.markdownlint-cli2.jsonc): no numbering, no H1 in a page, no level jump...
+#   links:    builds the site and checks every internal link and #anchor (.github/scripts/check-links.py)
+name: lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v20
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # lastUpdated reads the git history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
+      - run: python3 .github/scripts/check-links.py dist

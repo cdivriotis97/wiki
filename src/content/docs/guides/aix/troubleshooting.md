@@ -1,5 +1,8 @@
 ---
 title: "Troubleshooting"
+description: "AIX issues I ran into and how I fixed them"
+sidebar:
+  order: 99
 ---
 
 ## sendmail not working after update

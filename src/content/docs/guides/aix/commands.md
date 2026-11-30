@@ -1,6 +1,8 @@
 ---
 title: "Useful Commands"
 description: "Day-to-day AIX 7.x administration commands"
+sidebar:
+  order: 1
 ---
 
 Day-to-day AIX administration commands (AIX 7.x). `<...>` = to replace.
@@ -60,7 +62,7 @@ smitty update_all           # apply a TL/SP
 
 `~/smit.log` and `~/smit.script` keep what was run.
 
-## Devices and disks
+## Devices and Disks
 
 ```sh
 lsdev -Cc disk              # disks and their state (Available / Defined)
@@ -115,7 +117,7 @@ exportvg <vg>               # forgets the VG (data stays on the disks); or reduc
 rmdev -dl <hdisk>           # then the disk itself
 ```
 
-## Grow a filesystem after a SAN/VMware disk resize
+## Grow a Filesystem After a SAN/VMware Disk Resize
 
 ```sh
 lsvg | xargs -n1 lsvg -l    # which LV / mount point is in which VG
@@ -132,7 +134,7 @@ df -g /home
 
 If the VG is full, add a disk instead: `cfgmgr`, then `extendvg <vg> <hdisk>`.
 
-## Errors and logs
+## Errors and Logs
 
 ```sh
 errpt | head                # error log, newest first (H = hardware, S = software; P = permanent, T = temporary)
@@ -168,7 +170,7 @@ lsuser -a account_locked unsuccessful_login_count <user>
 rmuser -p <user>            # -p also removes the password entry
 ```
 
-## Packages, fixes and updates
+## Packages, Fixes and Updates
 
 ```sh
 lslpp -L | grep -i <name>   # installed filesets and their level
@@ -181,7 +183,7 @@ installp -s                 # applied but not committed
 dnf list installed          # AIX Toolbox (open source RPMs), dnf on AIX 7.2+ / 7.3
 ```
 
-## Backup and boot
+## Backup and Boot
 
 ```sh
 mksysb -i -X /backup/<host>.mksysb      # system backup of rootvg (-i regenerate image.data, -X grow /tmp if needed)

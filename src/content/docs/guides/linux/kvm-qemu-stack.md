@@ -1,5 +1,8 @@
 ---
 title: "KVM, QEMU, and Libvirt Management"
+description: "Create, manage, network and tune VMs with virt-install, qemu-img and virsh"
+sidebar:
+  order: 14
 ---
 
 ## Create a VM from an ISO Image
@@ -60,7 +63,7 @@ qemu-system-x86_64 -m 1024 -hda debian.qcow2 -cdrom debian-inst.iso -boot d
 
 ---
 
-## Configure a Pre-defined VM Image
+## Configure a Pre-Defined VM Image
 
 Download and customize official cloud images using `virt-customize`:
 
@@ -75,7 +78,7 @@ sudo virt-customize -a bionic-server-cloudimg-amd64.img --uninstall cloud-init
 
 ---
 
-## VM Life-cycle and Snapshots
+## VM Life-Cycle and Snapshots
 
 ### Define and Start
 

@@ -1,6 +1,8 @@
 ---
 title: "Podman Quadlet"
 description: "Run rootless containers as systemd services with Podman Quadlet: Grafana and Uptime Kuma examples"
+sidebar:
+  order: 12
 ---
 
 Podman Quadlet is the declarative way to run Podman containers as `systemd` services, especially in rootless mode. It replaces the deprecated `podman generate systemd` command.
@@ -16,7 +18,7 @@ You describe a container in a small unit file (`.container`, `.pod`, `.volume`, 
 
 The service name comes from the file name: `grafana.container` gives `grafana.service`.
 
-## Rootless essentials
+## Rootless Essentials
 
 These are the points that usually go wrong the first time:
 
@@ -28,7 +30,7 @@ These are the points that usually go wrong the first time:
 - **SELinux** (Fedora/RHEL): add `:Z` to bind mounts, otherwise the container gets `Permission denied`. It is ignored on systems without SELinux.
 - **No `[Install]` enable step**: generated units cannot be `systemctl enable`d. The `[Install]` section is what makes them start at boot; just `start` them once.
 
-## Automatic updates
+## Automatic Updates
 
 `AutoUpdate=registry` labels the container so that `podman auto-update` pulls a newer image **with the same tag** and restarts the service. If the new container fails to start, Podman rolls back to the previous image.
 
@@ -102,7 +104,7 @@ WantedBy=default.target
 
 Uptime Kuma runs as root in the image, which is your user on the host in rootless mode: no `UserNS` needed.
 
-## Deployment steps
+## Deployment Steps
 
 ```bash
 mkdir -p ~/.config/containers/systemd ~/data/grafana

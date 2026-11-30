@@ -1,5 +1,8 @@
 ---
 title: "Steam on Linux"
+description: "Enable Proton to run Windows games with Steam on Linux"
+sidebar:
+  order: 20
 ---
 
 ## Quick Tutorial: How to Enable Proton for a Specific Game on Steam

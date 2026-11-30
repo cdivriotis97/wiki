@@ -1,5 +1,8 @@
 ---
 title: "Network Cheatsheet"
+description: "Linux, Cisco and Juniper essentials, static and dynamic routing, Cisco MDS"
+sidebar:
+  order: 1
 ---
 
 ## Linux Networking Basics

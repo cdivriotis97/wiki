@@ -9,7 +9,7 @@ A Random Forest is essentially a collection of many **Decision Trees** working t
 
 ## How It Works
 
-### 1. Bootstrapping (Data Sampling)
+### Bootstrapping (Data Sampling)
 The algorithm creates new versions of the original dataset through a process called **Bootstrapping**:
 
 
@@ -18,10 +18,10 @@ The algorithm creates new versions of the original dataset through a process cal
 
 ![Random Forest Process Architecture](../../../../assets/random-forest.png)
 
-### 2. Building Decision Trees
+### Building Decision Trees
 A decision tree is trained independently for each bootstrapped dataset. Because each tree sees different data and different features, the "Forest" becomes a diverse group of "experts".
 
-### 3. Aggregation (The Vote)
+### Aggregation (The Vote)
 To make a final prediction for a new data point:
 
 

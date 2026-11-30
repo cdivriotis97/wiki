@@ -6,7 +6,7 @@ title: "KVM, QEMU, and Libvirt Management"
 
 To install a new virtual machine from an ISO file, use the `virt-install` command.
 
-### Key virt-install Parameters:
+### Key virt-install Parameters
 
 | Parameter | Description |
 | :--- | :--- |

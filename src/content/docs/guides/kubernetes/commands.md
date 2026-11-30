@@ -3,12 +3,9 @@ title: "Useful Commands"
 ---
 
 Basic day-to-day `oc` commands: see the [oc Cheatsheet](/guides/kubernetes/oc-cheatsheet/).
-This page holds my shell functions for deeper audits.
+This page holds my OpenShift shell functions for deeper audits.
 
-
-# OpenShift Useful Functions
-
-## 1. Storage & Volume Management
+## Storage & Volume Management
 
 ### `oc-pv-release`
 Releases PVs stuck in `Released` state by clearing `spec.claimRef`.
@@ -22,7 +19,7 @@ oc-pv-release () {
 
 ---
 
-## 2. Cluster & Node Inspection
+## Cluster & Node Inspection
 
 ### `oc-get-events`
 Lists all cluster events chronologically across namespaces.
@@ -65,7 +62,7 @@ oc-get-mcp-logs () {
 
 ---
 
-## 3. Node Image Management
+## Node Image Management
 
 ### `oc-purge-nodes-images`
 Schedules an immediate job via `at` daemon on each node to prune unused images using `podman rmi -a`.
@@ -89,7 +86,7 @@ oc-get-nodes-images () {
 
 ---
 
-## 4. Pod & Workload Auditing
+## Pod & Workload Auditing
 
 ### `oc-get-pods`
 Lists all pods sorted by creation timestamp with node assignment and termination state details.
@@ -145,7 +142,7 @@ oc-get-pods-mem () {
 
 ---
 
-## 5. Network & Egress Routing
+## Network & Egress Routing
 
 ### `oc-get-net-details` / `oc-bel-get-egresses`
 Displays host subnet egresses, netnamespace egress IPs, OVN egress IPs mapped to namespace labels, and NodePort configurations.
@@ -178,7 +175,7 @@ oc-bel-get-egresses () {
 
 ---
 
-## 6. Resource Inventory & Cleanup
+## Resource Inventory & Cleanup
 
 ### `oc-get-hidden-resources`
 Scans all namespaced API resources and lists active instances.
@@ -224,7 +221,7 @@ _oc-clean-must-gather() {
 
 ---
 
-## 7. Recommended Additional Utilities
+## Recommended Additional Utilities
 
 ### `oc-get-restarting-pods`
 Finds pods with high restart counts across the cluster.

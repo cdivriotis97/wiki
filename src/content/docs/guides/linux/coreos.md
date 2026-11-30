@@ -19,7 +19,7 @@ Fedora CoreOS is a minimal, container-focused operating system designed for secu
 
 FCOS bypasses traditional interactive installers. Provisioning is handled via a three-step pipeline:
 
-### 1. Definition (Butane)
+### Definition (Butane)
 
 The `.bu` file defines the desired state: users, SSH keys, systemd units, and network configurations.
 
@@ -65,7 +65,7 @@ systemd:
 L'utilisation d'un mot de passe est utile pour le débogage en console locale (TTY), mais la clé SSH reste la méthode recommandée pour l'accès distant. Le fichier de connexion réseau doit impérativement avoir un `mode: 0600`.
 :::
 
-### 2. Transpilation
+### Transpilation
 
 Convert the YAML into an Ignition JSON file. This is the only format consumed by the OS during the initial boot.
 
@@ -75,7 +75,7 @@ docker run --interactive --rm quay.io/coreos/butane:release \
 
 ```
 
-### 3. Provisioning
+### Provisioning
 
 Inject the ignition file during installation.
 

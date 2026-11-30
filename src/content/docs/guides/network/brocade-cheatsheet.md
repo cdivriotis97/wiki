@@ -65,7 +65,7 @@ portloginshow <port_number>
 
 Brocade uses a three-step logic: **Aliases** -> **Zones** -> **Configuration (CFG)**.
 
-### 1. Create Aliases
+### Create Aliases
 
 Aliases make WWNs human-readable (e.g., naming a WWN "Server_HBAs").
 
@@ -80,7 +80,7 @@ aliadd "Alias_Name", "WWN"
 
 ```
 
-### 2. Create Zones
+### Create Zones
 
 Zones define which aliases can talk to each other (usually 1 Initiator + 1 Target).
 
@@ -92,7 +92,7 @@ zonecreate "Zone_SRV01_Storage", "SRV_PROD_01; Storage_Port_A"
 
 ```
 
-### 3. Create and Activate Configuration
+### Create and Activate Configuration
 
 The Zone Configuration (CFG) is a container for all the zones you want active.
 

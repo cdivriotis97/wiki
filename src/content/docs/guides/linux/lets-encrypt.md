@@ -27,7 +27,7 @@ sudo apt update
 sudo apt install certbot python3-certbot-nginx
 
 # RHEL, Rocky, Alma, Oracle Linux: Certbot comes from EPEL
-sudo dnf install epel-release        # on RHEL itself: see the EPEL playbook in the Ansible Cookbook
+sudo dnf install epel-release        # on RHEL itself: sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-$(rpm -E %rhel).noarch.rpm
 sudo dnf install certbot python3-certbot-nginx
 ```
 

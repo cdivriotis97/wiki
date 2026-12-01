@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Commands I use every day. Ready-to-use playbooks (VMware, LVM, EPEL): see [Playbooks](/guides/ansible/playbooks/). `<...>` = to replace.
+Commands I use every day. Ready-to-use playbooks: see [VMware Playbooks](/guides/ansible/vmware-playbooks/) and [LVM Playbooks](/guides/ansible/playbooks/). `<...>` = to replace.
 
 ## Inventory
 
@@ -132,19 +132,18 @@ ansible all -u ansible -m ansible.builtin.ping   # test with a given remote user
 
 ## Ready-to-Use Playbooks
 
-Full code on the [Playbooks](/guides/ansible/playbooks/) page; each playbook explains its usage in its header.
+Full code on the [VMware Playbooks](/guides/ansible/vmware-playbooks/) and [LVM Playbooks](/guides/ansible/playbooks/) pages; each playbook explains its usage in its header.
 
 | Playbook | What it does |
 |---|---|
-| [`configuration/epel/epel.yaml`](/guides/ansible/playbooks/#configurationepelepelyaml) | Installs EPEL on RHEL 8/9/10 and clones (GPG key, right version, optional proxy, CodeReady Builder on RHEL) |
-| [`vmware/vm_poweron.yaml`](/guides/ansible/playbooks/#vmwarevm_poweronyaml), [`vm_poweroff.yaml`](/guides/ansible/playbooks/#vmwarevm_poweroffyaml), [`vm_reboot.yaml`](/guides/ansible/playbooks/#vmwarevm_rebootyaml) | Power on / clean shutdown / clean reboot of a VM |
-| [`vmware/snapshot_creation.yaml`](/guides/ansible/playbooks/#vmwaresnapshot_creationyaml), [`snapshot_deletion.yaml`](/guides/ansible/playbooks/#vmwaresnapshot_deletionyaml) | Take a snapshot; delete one snapshot, or all with `ALL` |
-| [`vmware/raise_cpu_vm.yaml`](/guides/ansible/playbooks/#vmwareraise_cpu_vmyaml), [`raise_ram_vm.yaml`](/guides/ansible/playbooks/#vmwareraise_ram_vmyaml) | Raise CPUs / memory (refuses to lower them) |
-| [`vmware/vm_disk_expand.yaml`](/guides/ansible/playbooks/#vmwarevm_disk_expandyaml) | Grow the first disk of a VM by N GB |
+| [`vmware/vm_poweron.yaml`](/guides/ansible/vmware-playbooks/#vmwarevm_poweronyaml), [`vm_poweroff.yaml`](/guides/ansible/vmware-playbooks/#vmwarevm_poweroffyaml), [`vm_reboot.yaml`](/guides/ansible/vmware-playbooks/#vmwarevm_rebootyaml) | Power on / clean shutdown / clean reboot of a VM |
+| [`vmware/snapshot_creation.yaml`](/guides/ansible/vmware-playbooks/#vmwaresnapshot_creationyaml), [`snapshot_deletion.yaml`](/guides/ansible/vmware-playbooks/#vmwaresnapshot_deletionyaml) | Take a snapshot; delete one snapshot, or all with `ALL` |
+| [`vmware/raise_cpu_vm.yaml`](/guides/ansible/vmware-playbooks/#vmwareraise_cpu_vmyaml), [`raise_ram_vm.yaml`](/guides/ansible/vmware-playbooks/#vmwareraise_ram_vmyaml) | Raise CPUs / memory (refuses to lower them) |
+| [`vmware/vm_disk_expand.yaml`](/guides/ansible/vmware-playbooks/#vmwarevm_disk_expandyaml) | Grow the first disk of a VM by N GB |
 | [`volume_manager/tpl-extend-root.yaml`](/guides/ansible/playbooks/#volume_managertpl-extend-rootyaml) | Inside the guest: grow partition + PV + root LV + filesystem with the new space |
 | [`volume_manager/tpl-extend-swap.yaml`](/guides/ansible/playbooks/#volume_managertpl-extend-swapyaml) | Same for the swap LV (keeps the swap UUID) |
 
-The VMware playbooks share [`vmware/vars/vcenter.yaml`](/guides/ansible/playbooks/#vmwarevarsvcenteryaml) (vCenter host, datacenter) and
+The VMware playbooks share [`vmware/vars/vcenter.yaml`](/guides/ansible/vmware-playbooks/#vmwarevarsvcenteryaml) (vCenter host, datacenter) and
 ask for the VM name and your vCenter credentials. They need `ansible-galaxy collection install community.vmware`
 and `pip install pyvmomi`.
 

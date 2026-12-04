@@ -31,7 +31,7 @@ export default defineConfig({
     starlight({
       title: 'Wiki @cdivriotis97',
       description: 'Constantin Divriotis | Playground',
-      logo: { src: './src/assets/man.png' },
+      logo: { src: './src/assets/logo.png' },
       favicon: '/favicon.ico',
       pagination: false, // no Previous/Next links at the bottom of pages
       customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
@@ -44,7 +44,7 @@ export default defineConfig({
       editLink: { baseUrl: 'https://github.com/cdivriotis97/wiki/edit/main/' },
       lastUpdated: true, // date of the last git commit of each page (needs the git history in the build)
       head: [
-        // Favicons generated from src/assets/man.png (Firefox also requests /favicon.ico directly).
+        // Favicons generated from src/assets/logo.png (Firefox also requests /favicon.ico directly).
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' } },
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
